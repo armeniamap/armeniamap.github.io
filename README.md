@@ -1,6 +1,6 @@
 # Government of Armenia map
 
-An interactive map of the state institutions of the Republic of Armenia, in English and Armenian.
+An interactive map of the state institutions of the Republic of Armenia, in Armenian, English and French.
 
 Live site: https://armeniamap.github.io
 
