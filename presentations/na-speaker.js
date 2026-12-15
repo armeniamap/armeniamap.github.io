@@ -1,6 +1,6 @@
 // Presentation: President of the National Assembly. An invented figure stands for the office.
 // Facts: Constitution, articles 100, 103, 104, 129; Rules of Procedure, articles 5, 51, 52.
-import { LEN } from './audio/na-speaker/len.js';
+import { LEN, LEN_EN } from './audio/na-speaker/len.js';
 const T3 = (hy, en, fr) => ({ hy, en, fr });
 const S = { // words on the screens inside the scenes
   open: T3('ՆԻՍՏԸ ԲԱՑՎԱԾ Է', 'SITTING OPEN', 'SÉANCE OUVERTE'), reg: T3('Գրանցում', 'Registration', 'Inscription'), need: T3('անհրաժեշտ է կեսից ավելին', 'more than half needed', 'plus de la moitié requise'),
@@ -77,7 +77,7 @@ const run = {
 };
 const cam = (...k) => k.map(([p, l, h]) => ({ p, l, h }));
 const A = (n) => ({ hy: `audio/na-speaker/${n}.mp3`, en: `audio/na-speaker/en/${n}.mp3` });
-const scene = (id, set, title, text, c, shots) => ({ id, set, title, text, len: LEN[id], audio: A(id), run: run[id], cam: c, ...(shots && { shots }) });
+const scene = (id, set, title, text, c, shots) => ({ id, set, title, text, len: LEN[id], lens: { en: LEN_EN[id] }, audio: A(id), run: run[id], cam: c, ...(shots && { shots }) });
 
 export default {
   id: 'na-speaker', sets,
