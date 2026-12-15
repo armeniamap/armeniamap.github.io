@@ -76,7 +76,7 @@ const run = {
   summary(w, t, u) { const K = w.K, s = w.sets.hall, l = w.lang; s.base(); s.L.sit(0); s.L.arm(1, 0.4, 1.2, 0.36, -1.2).arm(-1, -0.4, 1.2, 0.36, 1.2).look(Math.sin(t * 0.5) * 0.2, -0.03).alive(t); s.h.lamp((i) => (Math.sin(s.h.seats[i].a * 3 - t * 1.4) > -0.2 ? '#ffc04a' : '#7a5326')); s.h.board.draw('s' + l, (x, W, H) => panel(K, x, W, H, { hy: 'ԱԶԳԱՅԻՆ ԺՈՂՈՎ', en: 'NATIONAL ASSEMBLY', fr: 'ASSEMBLÉE NATIONALE' }[l], '')); },
 };
 const cam = (...k) => k.map(([p, l, h]) => ({ p, l, h }));
-const A = (n) => `audio/na-speaker/${n}.mp3`;
+const A = (n) => ({ hy: `audio/na-speaker/${n}.mp3`, en: `audio/na-speaker/en/${n}.mp3` });
 const scene = (id, set, title, text, c, shots) => ({ id, set, title, text, len: LEN[id], audio: A(id), run: run[id], cam: c, ...(shots && { shots }) });
 
 export default {
